@@ -1,1 +1,168 @@
-# path_planning_assesment
+# path_planning_assessment
+![CARLA Map](data/images/carla.png)
+## Assessment Overview
+
+This project involves building a Path Planning driving pipeline using **Modern C++** within the **CARLA** simulator. You will work with a **Town01 map** (provided) to implement mapping, planning, behavior selection, and control modules.
+
+---
+
+## Provided Resources
+
+- CARLA Simulator (https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQBvjZAqsOeqR6ekmAdB3WNhAYqHmajslbZmo27wU0uFqls?e=78StXu)
+- Town01 PCD map file (https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQAfF9unoSNfS5BCC_XcdUQdAZYYPbQlQxi606VC6U7KSEA?e=dlFXtF)
+
+---
+
+## General Requirements
+
+- Code must be **modular**, **well-structured**, and **well-documented**
+- Implementation must be **fully runnable**
+- Provide a **README** with clear setup and execution instructions
+- Submit a **demo video** demonstrating required behaviors
+
+---
+
+## Task 1: HD Map Generation
+
+### Input
+- Town01 PCD map
+
+### Objective
+Create a High-Definition (HD) map representation (format of your choice) that can support downstream planning.
+
+### Minimum Requirements
+- Include at least:
+  - Two connected T-junctions
+  - One closed-loop road segment
+- The generated map must be usable by the planning modules
+
+---
+
+## Task 2: Mission Planner
+
+### Objective
+Develop a global route planner.
+
+### Inputs
+- Current vehicle pose (**dynamic, not hard-coded**)
+- Goal pose (received via **RViz2**)
+
+### Requirements
+- Generate valid routes using the HD map
+- Avoid any hard-coded routes
+
+---
+
+## Task 3: Behavior Planner (Behavior Trees Required)
+
+### Objective
+Design a behavior planner using a Behavior Tree framework.
+
+### Required Behaviors
+
+#### 1. Follow Lane (Default)
+- Active when no higher-priority behavior is triggered
+
+#### 2. Follow Leading Vehicle
+- Trigger: moving vehicle detected ahead
+- Maintain a safe following distance
+
+#### 3. Avoid Leading Vehicle (Static Obstacle)
+- Trigger: leading vehicle is stationary
+- Lane departure allowed during avoidance
+- If no safe maneuver exists, remain behind the obstacle
+- Must return to global path after avoidance
+
+#### 4. Controlled T-Junction Handling
+- Use traffic light data from: `/carla/traffic_lights/status` and '/carla/traffic_lights/info'
+
+**Behavior:**
+- Stop on RED
+- Proceed on GREEN
+
+### Additional Inputs
+- Dynamic obstacles from: `/carla/objects`
+
+### General Requirements
+- Clear prioritization between behaviors
+- Proper condition evaluation and transitions
+- Clean and modular Behavior Tree design
+
+---
+
+## Task 4: Local Planner
+
+### Objective
+Generate feasible trajectories based on planning inputs.
+
+### Inputs
+- Global route
+- Selected behavior
+
+### Requirements
+- Output valid local trajectories
+- Respect vehicle kinematic constraints
+- Handle:
+  - Lane following
+  - Obstacle avoidance
+  - Intersection navigation
+
+---
+
+## Task 5: Velocity Profile Generation
+
+### Objective
+Generate a smooth velocity profile along the trajectory.
+
+### Requirements
+- Respect:
+  - Acceleration limits
+  - Jerk constraints (smoothness is mandatory)
+- Ensure stable and comfortable motion
+
+---
+
+## Task 6: Trajectory Tracking / Control
+
+### Objective
+Implement a controller to track the planned trajectory using a **double Ackermann vehicle model**.
+
+### Approaches
+
+- Geometric controllers:
+  - Pure Pursuit
+  - Stanley
+
+- Optimization-based controllers (bonus):
+  - MPC (Model Predictive Control)
+  - MPPI (Model Predictive Path Integral)
+
+### Evaluation Criteria
+- Tracking accuracy
+- Stability
+- Smoothness
+
+---
+
+## Deliverables
+
+- Complete source code
+- README with setup and execution instructions
+- Demo video demonstrating:
+  - Route planning
+  - Behavior transitions
+  - Intersection handling
+  - Obstacle handling
+  - Smooth trajectory tracking
+
+---
+
+## Evaluation Criteria
+
+- Correctness of implementation
+- System modularity and clarity
+- Realism of motion and control
+- Behavior robustness
+- Code quality and documentation
+
+---
