@@ -189,3 +189,31 @@ Implement a controller to track the planned trajectory using a **double Ackerman
    export PYTHONPATH=$PYTHONPATH:<CARLA_ROOT>/PythonAPI/carla
    ```
   
+---
+## Build and Run CARLA ROS Bridge 
+
+### To enable communication between CARLA and ROS2, build the CARLA ROS Bridge using the following steps:
+
+1. **Install Dependencies**  
+   ```bash
+   cd <PATH_TO_REPO>/path_planning_assessment/src/ros-bridge
+   ./install_dependencies.sh
+   ```
+
+2. **Build ros bridge**  
+   ```bash
+   cd <PATH_TO_REPO>/path_planning_assessment
+   colcon build
+   ```
+3. **Run the carla server** 
+   ```bash
+    cd <CARLA_ROOT>
+    ./CarlaUE4.sh
+   ```
+
+4. **Run the carla ros bridge with the required environment** 
+   ```bash
+    cd <PATH_TO_REPO>/path_planning_assessmen
+    source install/setup.bash
+    ros2 launch carla_ros_bridge carla_ros_bridge_with_example_ego_vehicle.launch.py
+   ```
