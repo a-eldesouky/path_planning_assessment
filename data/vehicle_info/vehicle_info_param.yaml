@@ -1,0 +1,10 @@
+# for robot test
+# for M2 Urban without margins: 1.545 m wheelbase, 0.27 m front and rear overhangs, 1.40 m width (without margin), 2.085 m length (with overhangs without margin)
+vehicle_info:
+  lr: 0.7725                       # distance from rear axle to center of mass in m (approx 1.545 m wheelbase/2)
+  lf: 0.7725                       # distance from front axle to center of mass in m (approx 1.545 m wheelbase/2)
+  width: 1.45                   # vehicle width in m
+  length: 2.3                   # vehicle length in m 
+  max_steering_angle: 16.0     # degrees
+  max_steering_rate: 0.17        # rad/s
+

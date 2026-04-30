@@ -166,3 +166,26 @@ Implement a controller to track the planned trajectory using a **double Ackerman
 - Code quality and documentation
 
 ---
+
+## CARLA Python API Installation
+
+### To ensure proper integration with the CARLA simulator, follow the steps below to install the Python API:
+
+1. **Navigate to the CARLA distribution directory**  
+   Move to the folder containing the precompiled Python wheel:
+   ```bash
+   cd <CARLA_ROOT>/PythonAPI/carla/dist
+   ```
+
+2. **Install the CARLA Python Package**  
+    Install the appropriate wheel file:
+   ```bash
+   pip3 install carla-0.9.16-cp310-cp310-linux_x86_64.whl
+   ```
+
+3. **Set the Python environment path**  
+    Export the CARLA Python API path so it can be imported globally:
+   ```bash
+   export PYTHONPATH=$PYTHONPATH:<CARLA_ROOT>/PythonAPI/carla
+   ```
+  
