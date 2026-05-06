@@ -8,8 +8,8 @@ This project involves building a Path Planning driving pipeline using **Modern C
 
 ## Provided Resources
 
-- CARLA Simulator (https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQBvjZAqsOeqR6ekmAdB3WNhAYqHmajslbZmo27wU0uFqls?e=78StXu)
-- Town01 PCD map file (https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQAfF9unoSNfS5BCC_XcdUQdAZYYPbQlQxi606VC6U7KSEA?e=dlFXtF)
+- [CARLA Simulator](https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQCRABF9CEDqQ4ipYso-_qp-ASUmk_dEkhb1icquzEhoKwI?e=ilJG2s)
+- [Town01 PCD map file](https://micropolis626-my.sharepoint.com/:u:/g/personal/ahmed_ashraf_micropolis_ai/IQAfF9unoSNfS5BCC_XcdUQdAZYYPbQlQxi606VC6U7KSEA?e=dlFXtF)
 
 ---
 
@@ -167,9 +167,10 @@ Implement a controller to track the planned trajectory using a **double Ackerman
 
 ---
 
-## CARLA Python API Installation
+## CARLA Python API Installation (Ubuntu 22.04)
 
 ### To ensure proper integration with the CARLA simulator, follow the steps below to install the Python API:
+### This is tested on Ubuntu 22.04
 
 1. **Navigate to the CARLA distribution directory**  
    Move to the folder containing the precompiled Python wheel:

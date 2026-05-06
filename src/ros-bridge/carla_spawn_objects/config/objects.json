@@ -21,7 +21,7 @@
             "id": "map"
         },
         {
-            "type": "vehicle.car.police_mtwo",
+            "type": "vehicle.micropolis.upolice_m2v2",
             "id": "ego_vehicle",
             "sensors": [
                 {
