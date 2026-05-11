@@ -1,8 +1,25 @@
 # path_planning_assessment
 ![CARLA Map](data/images/carla.png)
+
+## Table of Contents
+
+- [Assessment Overview](#assessment-overview)
+- [Provided Resources](#provided-resources)
+- [General Requirements](#general-requirements)
+- [Task 1: HD Map Generation](#task-1-hd-map-generation)
+- [Task 2: Mission Planner](#task-2-mission-planner)
+- [Task 3: Behavior Planner](#task-3-behavior-planner-behaviortreecpp-required)
+- [Task 4: Local Planner](#task-4-local-planner)
+- [Task 5: Velocity Profile Generation](#task-5-velocity-profile-generation)
+- [Task 6: Trajectory Tracking / Control](#task-6-trajectory-tracking--control)
+- [Deliverables](#deliverables)
+- [Evaluation Criteria](#evaluation-criteria)
+- [CARLA Python API Installation (Ubuntu 22.04)](#carla-python-api-installation-ubuntu-2204)
+- [Build and Run CARLA ROS Bridge](#build-and-run-carla-ros-bridge)
+
 ## Assessment Overview
 
-This project involves building a Path Planning driving pipeline using **Modern C++** within the **CARLA** simulator. You will work with a **Town01 map** (provided) to implement mapping, planning, behavior selection, and control modules.
+This project involves building a Path Planning driving pipeline using **Modern C++** within the **CARLA** simulator. You will work with **Town01 map** (provided) to implement mapping, planning, behavior selection, and control modules.
 
 ---
 
@@ -32,8 +49,8 @@ Create a High-Definition (HD) map representation (format of your choice) that ca
 
 ### Minimum Requirements
 - Include at least:
-  - Two connected T-junctions
-  - One closed-loop road segment
+  - Two connected T-junctions with thier traffic lights 
+  - One closed-loop road segment(Include several roads that lead to the same goal pose)
 - The generated map must be usable by the planning modules
 
 ---
@@ -53,7 +70,7 @@ Develop a global route planner.
 
 ---
 
-## Task 3: Behavior Planner (Behavior Trees Required)
+## Task 3: Behavior Planner (BehaviorTree.CPP Required)
 
 ### Objective
 Design a behavior planner using a Behavior Tree framework.
@@ -69,15 +86,15 @@ Design a behavior planner using a Behavior Tree framework.
 
 #### 3. Avoid Leading Vehicle (Static Obstacle)
 - Trigger: leading vehicle is stationary
-- Lane departure allowed during avoidance
+- It's allowed to go out the lane boundries but not the road boundaries
 - If no safe maneuver exists, remain behind the obstacle
 - Must return to global path after avoidance
 
 #### 4. Controlled T-Junction Handling
-- Use traffic light data from: `/carla/traffic_lights/status` and '/carla/traffic_lights/info'
+- Use traffic light data from: `/carla/traffic_lights/status` and `/carla/traffic_lights/info`
 
 **Behavior:**
-- Stop on RED
+- Stop on RED/Yellow
 - Proceed on GREEN
 
 ### Additional Inputs
@@ -94,10 +111,6 @@ Design a behavior planner using a Behavior Tree framework.
 
 ### Objective
 Generate feasible trajectories based on planning inputs.
-
-### Inputs
-- Global route
-- Selected behavior
 
 ### Requirements
 - Output valid local trajectories
@@ -172,7 +185,7 @@ Implement a controller to track the planned trajectory using a **double Ackerman
 ### To ensure proper integration with the CARLA simulator, follow the steps below to install the Python API:
 ### This is tested on Ubuntu 22.04
 
-1. **Navigate to the CARLA distribution directory**  
+1. **After Downloading The Carla Simulator From [Provided Resources](#provided-resources) Navigate to the CARLA distribution directory**  
    Move to the folder containing the precompiled Python wheel:
    ```bash
    cd <CARLA_ROOT>/PythonAPI/carla/dist

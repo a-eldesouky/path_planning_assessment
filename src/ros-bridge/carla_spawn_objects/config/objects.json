@@ -23,6 +23,14 @@
         {
             "type": "vehicle.micropolis.upolice_m2v2",
             "id": "ego_vehicle",
+            "spawn_point": {
+                "x": 339.0,
+                "y": -314.0,
+                "z": 1.2,
+                "roll": 0.0,
+                "pitch": 0.0,
+                "yaw": 90.0
+            },
             "sensors": [
                 {
                     "type": "sensor.camera.rgb",

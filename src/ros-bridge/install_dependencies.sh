@@ -27,7 +27,7 @@ sudo apt update
 sudo apt-get install --no-install-recommends -y \
     python$PYTHON_SUFFIX-pip \
     python$PYTHON_SUFFIX-osrf-pycommon \
-    python$PYTHON_SUFFIX-catkin-tools \
+    python$PYTHON_SUFFIX-colcon-common-extensions \
     python$PYTHON_SUFFIX-catkin-pkg \
     python$PYTHON_SUFFIX-catkin-pkg-modules \
     python$PYTHON_SUFFIX-rosdep \
@@ -40,9 +40,9 @@ sudo apt-get install --no-install-recommends -y \
     ros-$ROS_DISTRO-rqt-image-view \
     ros-$ROS_DISTRO-rqt-gui-py \
     wget \
-    qt5-default \
+    qtbase5-dev \
     ros-$ROS_DISTRO-pcl-conversions \
     $ADDITIONAL_PACKAGES
 
-pip$PYTHON_SUFFIX install --upgrade pip$PYTHON_SUFFIX
+python$PYTHON_SUFFIX -m pip install --upgrade --user pip
 pip$PYTHON_SUFFIX install -r $SCRIPT_DIR/requirements.txt
