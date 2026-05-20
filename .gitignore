@@ -1,0 +1,22 @@
+# Build / install / logs / data
+**/build/
+install/
+log/
+logs/
+
+/.vscode/ 
+
+/src/log
+
+*.vscode/
+
+*.pyc
+__pycache__/
+
+*.log
+
+**/log/
+
+data/
+
+ros-bridge/
